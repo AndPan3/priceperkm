@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mileage Calculator</title>
+</head>
+<body>
+    <h1>Price per Kilometer Calculator</h1>
+    <div class="input-container">
+    <input type="number" id="priceperkm" placeholder="Enter price per kilometer">
+    <input type="number" id="milescovered" placeholder="Enter kilometers covered">
+    </div>
+    <p id="result"></p>
+    <button id="button">Copy</button>
+    <footer>
+        <p>Made by And_pan3</p>
+    </footer>
+</body>
+<style>
+    body{
+        color: #e3e8ff;
+        background-color: #262542;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        align-items: center;
+        margin-top: 15%;
+    }
+    p{
+        font-size: 2em;
+        font-weight: bold;
+    }
+    footer{
+        display:flex;
+        flex-direction:row;
+        justify-content: center;
+    }
+    footer p{
+        margin-top:5%;
+        font-size: 0.8em;
+        color: #45445f;
+    }
+    input{
+    width: auto;
+}
+    .input-container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+</style>
+<script>
+    const input = document.getElementById("milescovered")
+    const output= document.getElementById("result")
+    const ppk = document.getElementById("priceperkm")
+    input.addEventListener("input", function() {
+        output.textContent= input.value * ppk.value})
+    async function copy(){
+        navigator.clipboard.writeText(output.textContent)
+        button.textContent = "Copied!";
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    }
+    button.addEventListener("click", copy)
+</script>
+</html>
